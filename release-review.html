@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout release review | Sample report · Jyotiranjan Sahoo</title>
+  <meta name="description" content="A sample release decision combining coverage, retest evidence and checkout performance. All data is illustrative.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=checkout-1">
+  <style>
+    body { background: #f4f7fe; color: var(--ink); padding: 1.5rem 0 4rem }
+    .toolbar,main { width: min(94%,58rem); margin: auto }
+    .toolbar,.topline,.sign,.check,.decisionLine { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+    .toolbar { margin-bottom: 1.4rem; font-size: .94rem; font-weight: 610 }
+    .toolbar button { min-height: 2.7rem; font-size: .93rem }
+    main { padding: clamp(1.3rem,4vw,3.4rem); background: white; box-shadow: 0 10px 30px #1c30600a; border: 1px solid var(--line); border-radius: 1.35rem }
+    .topline,.sign { font-size: .86rem; color: var(--text) }
+    .topline { border-bottom: 1px solid var(--line); padding-bottom: 1.45rem }
+    .topline a { display: flex; align-items: center; gap: .5rem; font-weight: 660; color: var(--ink) }
+    .topline span { text-align: right }
+    .category { margin-top: 2rem; justify-content: flex-start }
+    h1 { font-size: clamp(2rem,4.6vw,2.85rem); letter-spacing: -.055em; margin: .7rem 0 1.25rem; line-height: 1.1 }
+    .decisionLine { padding: 1.05rem 1.15rem; border-radius: .7rem; background: #fff5ed; color: #862f0b; align-items: start; border: 1px solid #f6d8c0 }
+    .decisionLine h2 { font-size: 1rem; min-width: max-content; letter-spacing: -.02em; line-height: 1.5 }
+    .decisionLine p { color: #6a331d }
+    section { margin-top: 1.85rem }
+    h2 { font-size: 1.24rem; letter-spacing: -.034em; margin-bottom: .72rem }
+    .decisionLine h2 { margin-bottom: 0 }
+    p,td,th,.check { font-size: .95rem; line-height: 1.5; color: var(--text) }
+    table { width: 100%; border-collapse: collapse; text-align: left; margin-bottom: .8rem; font-variant-numeric: tabular-nums }
+    td,th { padding: .6rem .55rem; border-bottom: 1px solid var(--line); vertical-align: middle }
+    th { font-size: .78rem; font-weight: 600; background: #f4f7fc; text-align: left }
+    td:first-child { font-weight: 580; color: var(--ink) }
+    .service td:not(:first-child),.service th:not(:first-child) { text-align: right }
+    #service>p:first-of-type { margin-bottom: .65rem }
+    .check { padding: .38rem 0; align-items: baseline; justify-content: start }
+    .check span { color: var(--ink); font-weight: 620; flex: none; width: 8.4rem }
+    .sign { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); flex-wrap: wrap; gap: .7rem }
+    .sign a,.toolbar a { color: var(--blue) }
+    .sign a:hover,.toolbar a:hover { text-decoration: underline }
+    .printUrl { display: none }
+    @media screen and (max-width:635px) {
+      .toolbar { font-size: .83rem; gap: .5rem }
+      .toolbar button { font-size: .82rem; padding: .55rem .7rem }
+      .topline { font-size: .76rem }
+      .decisionLine,.check { display: grid; gap: .28rem }
+      .coverage thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .coverage tr { display: grid; grid-template-columns: 1fr auto; gap: .3rem; border-bottom: 1px solid var(--line); padding: .8rem 0 }
+      .coverage td { padding: 0; border: none }
+      .coverage td:nth-child(2) { grid-column: 1/-1 }
+      .coverage td:last-child { grid-area: 1/2 }
+      .service td,.service th { padding: .6rem .15rem; font-size: .79rem }
+      .service .status { padding-inline: .4rem; font-size: .7rem }
+      .sign { display: grid }
+    }
+    @page { size: A4; margin: 15mm }
+    @media print {
+      :root { font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      .toolbar,.sign { display: none }
+      main,body { padding: 0; margin: 0; background: white; border: 0; box-shadow: none; width: 100% }
+      .printUrl { display: block; margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--line); font-size: .87rem }
+      h1 { font-size: 2.55rem }
+      section { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html#testing-tools">← Back to testing tools</a>
+    <button type="button" class="btn primary" onclick="window.print()">Print or save PDF</button>
+  </div>
+  <main>
+    <div class="topline"><a href="index.html"><img src="mark.svg" width="24" height="24" alt="">Jyotiranjan Sahoo</a><span>Sample report · Illustrative data</span></div>
+    <p class="category">Release review &nbsp; / &nbsp; Build 43</p>
+    <h1>Checkout ahead of the sale</h1>
+    <div class="decisionLine">
+      <h2>Hold the release</h2>
+      <p>The duplicate order fix passed its retest. Receipt delivery still needs verification and peak checkout time exceeds the agreed limit.</p>
+    </div>
+    <section>
+      <h2>Coverage and retest evidence</h2>
+      <table class="coverage" aria-label="Status of checkout test cases">
+        <thead><tr><th scope="col">Test case</th><th scope="col">Latest evidence</th><th scope="col">Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>TC-01 · Email validation</td><td>Build 42 showed the agreed error for an invalid address.</td><td><span class="status ok">Passed</span></td></tr>
+          <tr><td>TC-02 · Payment retry</td><td>Build 43 saved one order after a retry. See D-17 below.</td><td><span class="status ok">Retest passed</span></td></tr>
+          <tr><td>TC-03 · Receipt delivery</td><td>No run has confirmed receipt delivery to the customer.</td><td><span class="status wait">Not run</span></td></tr>
+        </tbody>
+      </table>
+      <p>In build 42, the browser and API confirmed order 8041, but the database held two orders for basket B-47. The build 43 retest used the same approved rule and found one order. Both runs remain linked to defect D-17.</p>
+    </section>
+    <section id="service">
+      <h2>Performance against the service target</h2>
+      <p>At least 95% of checkouts should finish within 2 seconds. The p95 column shows the time within which 95% of checkouts finished.</p>
+      <table class="service" aria-label="Illustrative performance results for build 43">
+        <thead><tr><th scope="col">Traffic</th><th scope="col">Checkouts/min</th><th scope="col">p95</th><th scope="col">Target</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline</td><td>120</td><td>1.2 s</td><td><span class="status ok">Met</span></td></tr>
+          <tr><td>Busy</td><td>300</td><td>1.8 s</td><td><span class="status ok">Met</span></td></tr>
+          <tr><td>Sale peak</td><td>600</td><td>2.6 s</td><td><span class="status bad">Missed</span></td></tr>
+        </tbody>
+      </table>
+      <p>At peak demand, checkout exceeded its target by 0.6 seconds. A slow payment authorisation request in the sample trace gives engineers a starting point for investigation.</p>
+    </section>
+    <section>
+      <h2>Actions before sign-off</h2>
+      <div class="check"><span>Test lead</span>Verify receipt delivery and repeat email validation on the release build.</div>
+      <div class="check"><span>Service owner</span>Inspect payment timings, address the delay and repeat the peak test.</div>
+      <div class="check"><span>Release manager</span>Review the D-17 retest, updated coverage and peak results before sign-off.</div>
+    </section>
+    <div class="sign"><a href="index.html#test-management">Test Management ↗</a><a href="index.html#test-automation">Test Automation ↗</a><a href="index.html#performance-testing">Performance Testing ↗</a></div>
+    <p class="printUrl"><a href="https://sahooranjanjyot.github.io/portfolio/#testing-tools">https://sahooranjanjyot.github.io/portfolio/#testing-tools</a></p>
+  </main>
+</body>
+</html>

@@ -25,6 +25,7 @@ modal.addEventListener('click', e => {
 function estimate() {
   const rate = Number(select('#shoppers').value);
   const count = Number(select('#steps').value);
+  select('#checkouts').textContent = 'At this rate, ' + (rate*10).toLocaleString('en-GB') + ' checkouts would run in ten minutes.';
   select('#rate').value = rate;
   select('#count').value = count;
   select('#rps').textContent = (rate*count/60).toLocaleString('en-GB');
@@ -32,3 +33,13 @@ function estimate() {
 }
 document.querySelectorAll('.lab input').forEach(el => el.addEventListener('input',estimate));
 estimate();
+
+document.querySelectorAll('button[data-group]').forEach(button => {
+  button.addEventListener('click', () => {
+    button.closest('[role="group"]').querySelectorAll('button').forEach(option => {
+      const selected = option === button;
+      option.setAttribute('aria-pressed', String(selected));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+    });
+  });
+});
